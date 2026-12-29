@@ -77,5 +77,39 @@
   "credit_before_final_withdraw_wei": "100000000000000000",
   "stats_final": "{\"appeal_rule\": \"A == B + C for either appellant\", \"challenge_cooldown_secs\": 86400, \"challenge_rule\": \"C == B exactly\", \"conserved\": true, \"max_settled_rounds\": 10, \"max_verify_attempts\": 3, \"pool_beneficiary\": \"none: permanent protocol reserve (burned-to-pool), no owner withdrawal\", \"pool_forfeitures\": 0, \"pool_wei\": 0, \"positions_created\": 2, \"protocol\": \"pagebond-v3.1\", \"total_challenges\": 0, \"total_credits_wei\": 0, \"total_deposited_wei\": 200000000000000000, \"total_held_wei\": 0, \"total_settled_rounds\": 0, \"total_void_rounds\": 0, \"total_withdrawn_wei\": 200000000000000000}",
   "pool_final": "{\"pool_beneficiary\": \"none: permanent protocol reserve (burned-to-pool), no owner withdrawal\", \"pool_forfeitures\": 0, \"pool_wei\": 0, \"pool_withdrawable\": false}",
-  "challenge_note": "Challenge/appeal not run: requires second wallet (self-challenge rejected by contract); no wallet created per instruction."
+  "chain_id": 61999,
+  "chain_id_hex": "0xf22f",
+  "rpc": "https://studio.genlayer.com/api",
+  "challenge_appeal_claim_false": {
+    "tx": {
+      "challenge_create": "0xb6611c373a9ab4c835a38ed49120f4a96c90ffc596c1811204e782e96e01e7c0",
+      "challenge_verify": "0x1ec7340d12488211b8bc2e943c2cbcd42b88694904c05feb827b41ac68a0cf79",
+      "challenge": "0x3b587bdf2f7ce9ec0541d10553a37b086e84f5fe323cb7f62dfe27c066ac1c9a",
+      "appeal": "0x0735dcc9f04f687b2aa64daf62715f5def092cc696e5e480d60337a57886a4c1",
+      "appeal_withdraw": "0x1d5389fa71120def165165bdfdc91d8aa1bea49538f3c187a612fb472d0457cb",
+      "false_create": "0x0325d44b3f6de39d758fe2118d4a8fe110f4cf35fac1b8b9e43ba3edefc3e1de",
+      "false_verify": "0xd6e6694b370d10ed41fed32811eb5cad9d2adf6db74df793fc18e636b8e24edc"
+    },
+    "stats_final_gen": {
+      "deposited_gen": 0.7,
+      "withdrawn_gen": 0.5,
+      "held_gen": 0.1,
+      "pool_gen": 0.1,
+      "credits_gen": 0,
+      "conserved": true,
+      "residual_gen": 0
+    },
+    "video": "docs/demo-final.mp4",
+    "video_url": "https://github.com/bearbaba/PAGEBOND/blob/main/docs/demo-final.mp4",
+    "note": "Challenge/appeal and CLAIM_FALSE exercised on-chain with existing second testnet wallet; no wallet created."
+  },
+  "stats_final_gen": {
+    "deposited_gen": 0.7,
+    "withdrawn_gen": 0.5,
+    "held_gen": 0.1,
+    "pool_gen": 0.1,
+    "credits_gen": 0,
+    "conserved": true,
+    "residual_gen": 0
+  }
 }

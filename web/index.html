@@ -38,7 +38,7 @@ th{background:var(--ink);color:var(--paper)}
   <p class="tag">Bond testnet GEN that a live page still says what you claim. Anyone may challenge. The contract fetches; the quote decides.</p></div>
   <nav><a href="#board">Live board</a><a href="#evidence">Evidence</a><a href="#create">Bond a claim</a><a href="#act">Challenge / appeal</a><a href="#rules">Rules</a><a href="#console">Console</a></nav>
   <div class="sidebox">
-    <div>Network: <b id="netLabel">GenLayer Studionet · chain 4221</b></div>
+    <div>Network: <b id="netLabel">GenLayer Studionet · chain 61999</b></div>
     <div>Contract: <span class="mono" id="contractLabel">0x9dB4fc9f80159fAF5D7eaba0042457eAD617AE73</span></div>
     <div>Wallet: <span id="accountLabel">not connected</span></div>
     <button id="connectBtn" style="width:100%">Connect MetaMask</button>
@@ -56,7 +56,7 @@ th{background:var(--ink);color:var(--paper)}
     <div id="stats"></div>
     <div style="overflow:auto;margin-top:14px"><table>
       <thead><tr><th>Position</th><th>Owner</th><th>URL / quote</th><th>Bond</th><th>State</th><th>Expires</th></tr></thead>
-      <tbody id="boardBody"><tr><td colspan="6">Not loaded — connect wallet, then Refresh board.</td></tr></tbody>
+      <tbody id="boardBody"><tr><td colspan="6">Loading live board (no wallet needed)…</td></tr></tbody>
     </table></div>
     <button id="refreshBtn">Refresh board</button>
     <button id="creditBtn" class="alt">My withdrawable credit</button>
@@ -104,19 +104,25 @@ th{background:var(--ink);color:var(--paper)}
     <p>Contract <span class="mono">0x9dB4fc9f80159fAF5D7eaba0042457eAD617AE73</span> · protocol pagebond-v3.1.
     Deployed source SHA-256 <span class="mono">c1abd2fd535771802f402d4b71cbca238ea9a89877e146539cebc8571f0332f9</span>
     matches local <span class="mono">contracts/PageBond.py</span> (stripped; see docs/source-verification.json).
-    Stats after demo: positions 2 · deposited 0.20 GEN · withdrawn 0.20 GEN · held 0 · credits 0 · pool 0 · conserved true.</p>
+    Final stats: deposited 0.70 GEN · withdrawn 0.50 GEN · held 0.10 GEN · pool 0.10 GEN · credits 0 · conserved true · residual 0. Demo video: <a href="https://github.com/bearbaba/PAGEBOND/blob/main/docs/demo-final.mp4">demo-final.mp4 (90s)</a>.</p>
     <table><thead><tr><th>Step</th><th>Transaction</th><th>Result</th></tr></thead><tbody>
-    <tr><td>Deploy</td><td class="mono">0x7aa4460a36a7d0277bc5c07eabd80e6e84b705eecb9a6005fb871a701f7bcf9c</td><td>FINISHED_WITH_RETURN</td></tr>
-    <tr><td>Create ALLOW claim</td><td class="mono">0x7d9d857e4e1d124f9a119e624ce3148dd8fbf6d9ac12f6d0fa30d6badbb2bec3</td><td>0.1 GEN bonded, OPEN</td></tr>
-    <tr><td>Verify → ALLOW</td><td class="mono">0x52fd545cc9ac35cc1a8f7aafa487929f309ea684baaaaca2de4a3e17ab5a5b94</td><td>example.com 200, QUOTE_FOUND, LIVE</td></tr>
-    <tr><td>Expire</td><td class="mono">0xdea18b89f14a8449f4efad1ea111186dca7d486eac8b308c72ef48b0cc25e8af</td><td>bond credited</td></tr>
-    <tr><td>Withdraw</td><td class="mono">0xb5c10261c4a133b8049f356dea3559b449750d9b3c21a56fc0c3d6a7ebecf704</td><td>0.1 GEN received</td></tr>
-    <tr><td>Verify → FETCH_ERROR</td><td class="mono">0xc0db0da0ad8d39957427924e275903c8b490119aabe7d63e7119d5ff3a34017e</td><td>httpbin 404, inconclusive, no slash</td></tr>
-    <tr><td>Cancel + refund withdraw</td><td class="mono">0xe20fa397c99126b4543bbe8418d499a811802edf8c4a32f6ff5ae526e0e3ac7b<br>0x0025f115ddf0b4ff34e60a74ab8a6abfb093392ae1710b8f44d301852f018772</td><td>full 0.1 GEN refund</td></tr>
-    </tbody></table>
-    <p><b>Limitation, stated plainly:</b> challenge/appeal are implemented and unit-tested but not yet exercised
-    on-chain — they need a second wallet (self-challenge is rejected by design) and no second wallet has been
-    created. CLAIM_FALSE forfeiture likewise awaits that round.</p>
+    <tr><td>Deploy</td><td class="mono"><a href="https://explorer-studio.genlayer.com/tx/0x7aa4460a36a7d0277bc5c07eabd80e6e84b705eecb9a6005fb871a701f7bcf9c" target="_blank" rel="noopener">0x7aa4460a36a7d0277bc5c07eabd80e6e84b705eecb9a6005fb871a701f7bcf9c</a></td><td>FINISHED_WITH_RETURN</td></tr>
+    <tr><td>Create ALLOW claim</td><td class="mono"><a href="https://explorer-studio.genlayer.com/tx/0x7d9d857e4e1d124f9a119e624ce3148dd8fbf6d9ac12f6d0fa30d6badbb2bec3" target="_blank" rel="noopener">0x7d9d857e4e1d124f9a119e624ce3148dd8fbf6d9ac12f6d0fa30d6badbb2bec3</a></td><td>0.1 GEN bonded, OPEN</td></tr>
+    <tr><td>Verify → ALLOW</td><td class="mono"><a href="https://explorer-studio.genlayer.com/tx/0x52fd545cc9ac35cc1a8f7aafa487929f309ea684baaaaca2de4a3e17ab5a5b94" target="_blank" rel="noopener">0x52fd545cc9ac35cc1a8f7aafa487929f309ea684baaaaca2de4a3e17ab5a5b94</a></td><td>example.com 200, QUOTE_FOUND, LIVE</td></tr>
+    <tr><td>Expire</td><td class="mono"><a href="https://explorer-studio.genlayer.com/tx/0xdea18b89f14a8449f4efad1ea111186dca7d486eac8b308c72ef48b0cc25e8af" target="_blank" rel="noopener">0xdea18b89f14a8449f4efad1ea111186dca7d486eac8b308c72ef48b0cc25e8af</a></td><td>bond credited</td></tr>
+    <tr><td>Withdraw</td><td class="mono"><a href="https://explorer-studio.genlayer.com/tx/0xb5c10261c4a133b8049f356dea3559b449750d9b3c21a56fc0c3d6a7ebecf704" target="_blank" rel="noopener">0xb5c10261c4a133b8049f356dea3559b449750d9b3c21a56fc0c3d6a7ebecf704</a></td><td>0.1 GEN received</td></tr>
+    <tr><td>Verify → FETCH_ERROR</td><td class="mono"><a href="https://explorer-studio.genlayer.com/tx/0xc0db0da0ad8d39957427924e275903c8b490119aabe7d63e7119d5ff3a34017e" target="_blank" rel="noopener">0xc0db0da0ad8d39957427924e275903c8b490119aabe7d63e7119d5ff3a34017e</a></td><td>httpbin 404, inconclusive, no slash</td></tr>
+    <tr><td>Cancel + refund withdraw</td><td class="mono"><a href="https://explorer-studio.genlayer.com/tx/0xe20fa397c99126b4543bbe8418d499a811802edf8c4a32f6ff5ae526e0e3ac7b" target="_blank" rel="noopener">0xe20fa397c99126b4543bbe8418d499a811802edf8c4a32f6ff5ae526e0e3ac7b</a><br><a href="https://explorer-studio.genlayer.com/tx/0x0025f115ddf0b4ff34e60a74ab8a6abfb093392ae1710b8f44d301852f018772" target="_blank" rel="noopener">0x0025f115ddf0b4ff34e60a74ab8a6abfb093392ae1710b8f44d301852f018772</a></td><td>full 0.1 GEN refund</td></tr>
+    <tr><td>Challenge position create</td><td class="mono"><a href="https://explorer-studio.genlayer.com/tx/0xb6611c373a9ab4c835a38ed49120f4a96c90ffc596c1811204e782e96e01e7c0" target="_blank" rel="noopener">0xb6611c373a9ab4c835a38ed49120f4a96c90ffc596c1811204e782e96e01e7c0</a></td><td>0.1 GEN bonded</td></tr>
+<tr><td>Challenge position verify</td><td class="mono"><a href="https://explorer-studio.genlayer.com/tx/0x1ec7340d12488211b8bc2e943c2cbcd42b88694904c05feb827b41ac68a0cf79" target="_blank" rel="noopener">0x1ec7340d12488211b8bc2e943c2cbcd42b88694904c05feb827b41ac68a0cf79</a></td><td>ALLOW, LIVE</td></tr>
+<tr><td>Challenge C == B</td><td class="mono"><a href="https://explorer-studio.genlayer.com/tx/0x3b587bdf2f7ce9ec0541d10553a37b086e84f5fe323cb7f62dfe27c066ac1c9a" target="_blank" rel="noopener">0x3b587bdf2f7ce9ec0541d10553a37b086e84f5fe323cb7f62dfe27c066ac1c9a</a></td><td>PENDING provisional ALLOW</td></tr>
+<tr><td>Appeal A = B + C</td><td class="mono"><a href="https://explorer-studio.genlayer.com/tx/0x0735dcc9f04f687b2aa64daf62715f5def092cc696e5e480d60337a57886a4c1" target="_blank" rel="noopener">0x0735dcc9f04f687b2aa64daf62715f5def092cc696e5e480d60337a57886a4c1</a></td><td>ALLOW settled, owner credited 0.3 GEN</td></tr>
+<tr><td>Appeal withdraw</td><td class="mono"><a href="https://explorer-studio.genlayer.com/tx/0x1d5389fa71120def165165bdfdc91d8aa1bea49538f3c187a612fb472d0457cb" target="_blank" rel="noopener">0x1d5389fa71120def165165bdfdc91d8aa1bea49538f3c187a612fb472d0457cb</a></td><td>0.3 GEN received</td></tr>
+<tr><td>CLAIM_FALSE create</td><td class="mono"><a href="https://explorer-studio.genlayer.com/tx/0x0325d44b3f6de39d758fe2118d4a8fe110f4cf35fac1b8b9e43ba3edefc3e1de" target="_blank" rel="noopener">0x0325d44b3f6de39d758fe2118d4a8fe110f4cf35fac1b8b9e43ba3edefc3e1de</a></td><td>0.1 GEN bonded</td></tr>
+<tr><td>Verify → CLAIM_FALSE</td><td class="mono"><a href="https://explorer-studio.genlayer.com/tx/0xd6e6694b370d10ed41fed32811eb5cad9d2adf6db74df793fc18e636b8e24edc" target="_blank" rel="noopener">0xd6e6694b370d10ed41fed32811eb5cad9d2adf6db74df793fc18e636b8e24edc</a></td><td>FORFEITED, pool 0.1 GEN</td></tr>
+</tbody></table>
+    <table><thead><tr><th>Deposited</th><th>Withdrawn</th><th>Held</th><th>Pool</th><th>Credits</th><th>Residual</th></tr></thead><tbody><tr><td>0.7 GEN</td><td>0.5 GEN</td><td>0.1 GEN</td><td>0.1 GEN</td><td>0</td><td>0.7 − 0.5 − 0.1 − 0.1 − 0 = 0</td></tr></tbody></table>
+    <p><b>Exercised on-chain:</b> challenge, appeal and CLAIM_FALSE forfeiture above used an existing second testnet wallet; no wallet was created and no real money was used. MetaMask signing in a real browser session remains unverified end-to-end.</p>
   </section>
 
   <section id="rules" class="card">
@@ -130,12 +136,12 @@ th{background:var(--ink);color:var(--paper)}
     <div class="kv"><span>Withdraw</span><b>pull payment, credit zeroed before transfer</b></div>
   </section>
 
-  <section id="console" style="margin-top:22px"><h2>Console</h2><div id="log">PAGEBOND console ready. Contract 0x9dB4fc9f80159fAF5D7eaba0042457eAD617AE73 (Studionet). Connect MetaMask, refresh the board.</div></section>
+  <section id="console" style="margin-top:22px"><h2>Console</h2><div id="log">PAGEBOND console ready. Contract 0x9dB4fc9f80159fAF5D7eaba0042457eAD617AE73 (Studionet). Board reads without a wallet; connect MetaMask only to sign.</div></section>
 </main></div>
 <script>
 /* ===== CONFIG — deployed Studionet contract ===== */
 const CONTRACT_ADDRESS = "0x9dB4fc9f80159fAF5D7eaba0042457eAD617AE73";  // pagebond-v3.1 Studionet, deployed 28/12/2026
-const CHAIN_ID = 4221;                  // GenLayer Studionet
+const CHAIN_ID = 61999;                 // GenLayer Studionet (0xf22f; 4221 is Clarke)
 const EXPLORER = "https://explorer-studio.genlayer.com";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -171,8 +177,16 @@ async function write(fn,args,value){
   log("✓ "+fn+" tx "+hash+"\n  "+EXPLORER+"/tx/"+hash);
   return hash;
 }
+let readClient=null;
+async function ensureReadClient(){
+  if(readClient) return readClient;
+  const {createClient} = await import("https://cdn.jsdelivr.net/npm/genlayer-js@2.2.1/+esm");
+  const chains = await import("https://cdn.jsdelivr.net/npm/genlayer-js@2.2.1/dist/chains/index.js/+esm");
+  readClient = createClient({chain: chains.studionet});
+  return readClient;
+}
 async function read(fn,args){
-  const c = await ensureClient();
+  const c = client || await ensureReadClient();
   return c.readContract({address:contractAddress(),functionName:fn,args});
 }
 function guard(el,fn){ el.addEventListener("submit",async e=>{e.preventDefault();
@@ -190,7 +204,7 @@ document.querySelectorAll("#actForm [data-fn]").forEach(btn=>btn.onclick=async()
     if(fn==="challenge"||fn==="appeal") await write(fn,[id],genToWei($("aValue").value));
     else await write(fn,[id]);
   }catch(e){log("✕ "+(e.message||e));}finally{btn.disabled=false;} });
-$("refreshBtn").onclick = async()=>{ try{
+async function refreshBoard(){ try{
   const stats = JSON.parse(await read("get_stats",[]));
   $("stats").innerHTML = ["positions_created","total_held_wei","pool_wei","total_credits_wei","conserved"]
     .map(k=>`<div class="kv"><span>${k}</span><b>${k.endsWith("_wei")?weiToGen(stats[k])+" GEN":esc(stats[k])}</b></div>`).join("");
@@ -207,7 +221,9 @@ $("refreshBtn").onclick = async()=>{ try{
   $("deployPill").textContent="Live contract · reading on-chain state";
   $("deployPill").className="pill ok";
   log("✓ board refreshed ("+rows.length+" positions)");
-}catch(e){log("✕ "+(e.message||e));} };
+}catch(e){log("✕ "+(e.message||e));} }
+$("refreshBtn").onclick = refreshBoard;
+refreshBoard();
 $("creditBtn").onclick = async()=>{try{ await ensureClient();
   log("credit = "+weiToGen(await read("get_credit",[account]))+" GEN");}catch(e){log("✕ "+(e.message||e));} };
 $("withdrawBtn").onclick = async()=>{try{await write("withdraw",[]);}catch(e){log("✕ "+(e.message||e));} };
