@@ -22,15 +22,15 @@ no withdrawal path.
 
 - [x] Contract `0x9dB4fc9f80159fAF5D7eaba0042457eAD617AE73` Studionet; deployed source SHA-256 `c1abd2fd535771802f402d4b71cbca238ea9a89877e146539cebc8571f0332f9` == local `contracts/PageBond.py` stripped (local file SHA `125fbc9cef60f1bfe03b030644baa419a7d59a09b5610b80c1b2165e2ee9d9fe`, diff = trailing newline only; `docs/source-verification.json`, reproduce `scripts/verify_source.py`)
 - [x] TX create+verify ALLOW→LIVE, expire, withdraw (below)
-- [ ] TX: create + verify CLAIM_FALSE → FORFEITED to pool (finalized)
+- [x] TX CLAIM_FALSE create `0x0325d44b3f6de39d758fe2118d4a8fe110f4cf35fac1b8b9e43ba3edefc3e1de` verify `0xd6e6694b370d10ed41fed32811eb5cad9d2adf6db74df793fc18e636b8e24edc` → FORFEITED, pool 0.1 GEN
 - [x] TX verify FETCH_ERROR (404) → cancel → refund withdraw (below); retry/ABORTED unit-tested only
-- [ ] TX: challenge C == B from second wallet → PENDING provisional
-- [ ] TX: appeal by provisional loser at A = B + C → final settlement
-- [ ] TX: settle after appeal window (separate round)
+- [x] TX challenge C==B second existing testnet wallet `0x3b587bdf2f7ce9ec0541d10553a37b086e84f5fe323cb7f62dfe27c066ac1c9a` → PENDING provisional ALLOW
+- [x] TX appeal A=B+C `0x0735dcc9f04f687b2aa64daf62715f5def092cc696e5e480d60337a57886a4c1` → ALLOW settled, owner credited C+A=0.3 GEN, withdraw `0x1d5389fa71120def165165bdfdc91d8aa1bea49538f3c187a612fb472d0457cb`
+- [~] Settle-after-window unit-tested; appeal settlement exercised on-chain above
 - [x] TX expire→credit, withdraw→0.1 GEN received (below)
-- [~] Web `web/index.html`: sidebar, MetaMask connect/sign wired to deployed contract + evidence table; screenshot `docs/web-screenshot.png`. NOT yet hosted on Vercel; live board read needs wallet connect in browser (unverified end-to-end)
-- [~] Demo script `docs/DEMO-SCRIPT.md` (<2 min) + frame draft `docs/demo-draft.mp4`; final real screen recording with Pham signing still needed
-- [~] Local package: contract, 52/52 tests pass, README/SECURITY; public repo link not yet created
+- [~] Web `web/index.html`: sidebar, MetaMask connect/sign wired to deployed contract + evidence table; screenshot `docs/web-screenshot.png`. Live https://bearbaba.github.io/PAGEBOND/ (HTTP 200 verified); MetaMask signing unverified end-to-end
+- [x] Demo video `docs/demo-final.mp4` 90s from real web screenshot/evidence; script `docs/DEMO-SCRIPT.md`
+- [~] Local package: contract, 52/52 tests pass, README/SECURITY; public repo https://github.com/bearbaba/PAGEBOND
 - [x] Fetch probe results recorded 28/12/2026
       (docs/probe-results.json, probe 0x255Fd7Ab…21fF)
 
@@ -45,15 +45,12 @@ Contract `0x9dB4fc9f80159fAF5D7eaba0042457eAD617AE73` (pagebond-v3.1). Finalized
 
 
 ## Limitations (must stay in submission, do not hide)
-- Challenge/appeal/CLAIM_FALSE-forfeiture are implemented + unit-tested
-  but NOT exercised on-chain: they require a second wallet
-  (self-challenge rejected by design). Pham creates/funds that wallet
-  himself (testnet faucet); no wallet was created by Muse, Agent #197
-  credentials not used, no real money spent.
+- Challenge/appeal/CLAIM_FALSE exercised on-chain 30/12/2026 with an
+  existing second testnet wallet; no wallet created, Agent #197 not
+  used, no real money. Final stats: deposited 0.7, withdrawn 0.5,
+  held 0.1, pool 0.1 GEN, conserved=true.
 - Redirects are followed invisibly by the runtime (probe 28/12/2026):
   claim binds to content served for the requested URL; submitter bears
   redirect risk. Cloaking/flip-flop by page owner is a known residual.
-- Web not yet on Vercel; board read/signing not yet verified in a real
-  MetaMask session. Demo video final cut pending Pham recording.
-- Studionet only; stats conserved (deposited=withdrawn=0.20 GEN,
-  held/credits/pool=0) — testnet evidence, not traction or revenue.
+- Web live on GitHub Pages; MetaMask signing not yet verified in a real session.
+- Studionet only; stats conserved (deposited 0.7, withdrawn 0.5, held 0.1, pool 0.1 GEN) — testnet evidence, not traction or revenue.

@@ -8,6 +8,50 @@
       "tx": "0xb6611c373a9ab4c835a38ed49120f4a96c90ffc596c1811204e782e96e01e7c0",
       "exec": "FINISHED_WITH_RETURN",
       "status": null
+    },
+    {
+      "label": "verify_challenge_pos",
+      "tx": "0x1ec7340d12488211b8bc2e943c2cbcd42b88694904c05feb827b41ac68a0cf79",
+      "exec": "FINISHED_WITH_RETURN",
+      "status": null
+    },
+    {
+      "label": "challenge",
+      "tx": "0x3b587bdf2f7ce9ec0541d10553a37b086e84f5fe323cb7f62dfe27c066ac1c9a",
+      "exec": "FINISHED_WITH_RETURN",
+      "status": null
+    },
+    {
+      "label": "appeal",
+      "tx": "0x0735dcc9f04f687b2aa64daf62715f5def092cc696e5e480d60337a57886a4c1",
+      "exec": "FINISHED_WITH_RETURN",
+      "status": null
+    },
+    {
+      "label": "withdraw_owner",
+      "tx": "0x1d5389fa71120def165165bdfdc91d8aa1bea49538f3c187a612fb472d0457cb",
+      "exec": "FINISHED_WITH_RETURN",
+      "status": null
+    },
+    {
+      "label": "create_false_pos",
+      "tx": "0x4dccd25d173113c34a6c9ab157bb173b54def20b253ee9461687075daa63712b",
+      "exec": "FINISHED_WITH_ERROR",
+      "status": null
+    },
+    {
+      "label": "verify_claim_false",
+      "tx": "0x75182ca0c7587e75d493f867c207f14682254552c4c447a1e2ef712936b013da",
+      "exec": "FINISHED_WITH_ERROR",
+      "status": null
     }
-  ]
+  ],
+  "after_verify": "{\"active_key\": \"4bf2c98f0a9f11576dcca269ba355f54fd6d399338539aee3ab4108486c62470\", \"appeal_by\": \"\", \"appeal_deadline_at\": 0, \"appeal_wei\": 0, \"bond_wei\": 100000000000000000, \"challenge_at\": 0, \"challenge_wei\": 0, \"challenger\": \"\", \"closed_at\": 0, \"cooldown_until\": 0, \"created_at\": 1798564082, \"evidence_history\": [{\"body_sha256\": \"25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484\", \"category\": \"OK\", \"fetched_at\": 1798564135, \"phase\": \"verify\", \"quote_sha256\": \"2ccf1412c86f04c5933815ec6f9ca056b36713756792a695ff7a9e3ef5c2af6c\", \"reason_code\": \"QUOTE_FOUND\", \"requested_url\": \"https://example.com/\", \"status_category\": \"2xx\", \"status_code\": 200, \"verdict\": \"ALLOW\", \"visible_text_sha256\": \"0a080719be9fbb82a86a45b80dc8c2a430fbe17dc93d23758debac092864d00f\"}], \"expires_at\": 1798650482, \"final_category\": \"OK\", \"final_reason\": \"QUOTE_FOUND\", \"final_verdict\": \"ALLOW\", \"held_wei\": 100000000000000000, \"last_body_sha256\": \"25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484\", \"last_category\": \"OK\", \"last_fetch_at\": 1798564135, \"last_reason\": \"QUOTE_FOUND\", \"last_requested_url\": \"https://example.com/\", \"last_status_category\": \"2xx\", \"last_verdict\": \"ALLOW\", \"last_visible_text_sha256\": \"0a080719be9fbb82a86a45b80dc8c2a430fbe17dc93d23758debac092864d00f\", \"owner\": \"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0\", \"position_id\": \"demo-challenge-1\", \"provisional_category\": \"\", \"provisional_reason\": \"\", \"provisional_verdict\": \"\", \"quote\": \"This domain is for use in documentation examples without needing permission\", \"quote_sha256\": \"2ccf1412c86f04c5933815ec6f9ca056b36713756792a695ff7a9e3ef5c2af6c\", \"round\": 0, \"settled_rounds\": 0, \"state\": \"LIVE\", \"total_challenges\": 0, \"url\": \"https://example.com/\", \"verify_attempts\": 1, \"void_rounds\": 0}",
+  "after_challenge": "{\"active_key\": \"4bf2c98f0a9f11576dcca269ba355f54fd6d399338539aee3ab4108486c62470\", \"appeal_by\": \"\", \"appeal_deadline_at\": 1798564688, \"appeal_wei\": 0, \"bond_wei\": 100000000000000000, \"challenge_at\": 1798564388, \"challenge_wei\": 100000000000000000, \"challenger\": \"0xfc9ed9c21195177759ff17cf8b89e16c8599401b\", \"closed_at\": 0, \"cooldown_until\": 0, \"created_at\": 1798564082, \"evidence_history\": [{\"body_sha256\": \"25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484\", \"category\": \"OK\", \"fetched_at\": 1798564135, \"phase\": \"verify\", \"quote_sha256\": \"2ccf1412c86f04c5933815ec6f9ca056b36713756792a695ff7a9e3ef5c2af6c\", \"reason_code\": \"QUOTE_FOUND\", \"requested_url\": \"https://example.com/\", \"status_category\": \"2xx\", \"status_code\": 200, \"verdict\": \"ALLOW\", \"visible_text_sha256\": \"0a080719be9fbb82a86a45b80dc8c2a430fbe17dc93d23758debac092864d00f\"}, {\"body_sha256\": \"25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484\", \"category\": \"OK\", \"fetched_at\": 1798564388, \"phase\": \"challenge\", \"quote_sha256\": \"2ccf1412c86f04c5933815ec6f9ca056b36713756792a695ff7a9e3ef5c2af6c\", \"reason_code\": \"QUOTE_FOUND\", \"requested_url\": \"https://example.com/\", \"status_category\": \"2xx\", \"status_code\": 200, \"verdict\": \"ALLOW\", \"visible_text_sha256\": \"0a080719be9fbb82a86a45b80dc8c2a430fbe17dc93d23758debac092864d00f\"}], \"expires_at\": 1798650482, \"final_category\": \"OK\", \"final_reason\": \"QUOTE_FOUND\", \"final_verdict\": \"ALLOW\", \"held_wei\": 200000000000000000, \"last_body_sha256\": \"25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484\", \"last_category\": \"OK\", \"last_fetch_at\": 1798564388, \"last_reason\": \"QUOTE_FOUND\", \"last_requested_url\": \"https://example.com/\", \"last_status_category\": \"2xx\", \"last_verdict\": \"ALLOW\", \"last_visible_text_sha256\": \"0a080719be9fbb82a86a45b80dc8c2a430fbe17dc93d23758debac092864d00f\", \"owner\": \"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0\", \"position_id\": \"demo-challenge-1\", \"provisional_category\": \"OK\", \"provisional_reason\": \"QUOTE_FOUND\", \"provisional_verdict\": \"ALLOW\", \"quote\": \"This domain is for use in documentation examples without needing permission\", \"quote_sha256\": \"2ccf1412c86f04c5933815ec6f9ca056b36713756792a695ff7a9e3ef5c2af6c\", \"round\": 1, \"settled_rounds\": 0, \"state\": \"PENDING\", \"total_challenges\": 1, \"url\": \"https://example.com/\", \"verify_attempts\": 1, \"void_rounds\": 0}",
+  "after_appeal": "{\"active_key\": \"4bf2c98f0a9f11576dcca269ba355f54fd6d399338539aee3ab4108486c62470\", \"appeal_by\": \"\", \"appeal_deadline_at\": 0, \"appeal_wei\": 0, \"bond_wei\": 100000000000000000, \"challenge_at\": 0, \"challenge_wei\": 0, \"challenger\": \"\", \"closed_at\": 0, \"cooldown_until\": 1798651016, \"created_at\": 1798564082, \"evidence_history\": [{\"body_sha256\": \"25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484\", \"category\": \"OK\", \"fetched_at\": 1798564135, \"phase\": \"verify\", \"quote_sha256\": \"2ccf1412c86f04c5933815ec6f9ca056b36713756792a695ff7a9e3ef5c2af6c\", \"reason_code\": \"QUOTE_FOUND\", \"requested_url\": \"https://example.com/\", \"status_category\": \"2xx\", \"status_code\": 200, \"verdict\": \"ALLOW\", \"visible_text_sha256\": \"0a080719be9fbb82a86a45b80dc8c2a430fbe17dc93d23758debac092864d00f\"}, {\"body_sha256\": \"25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484\", \"category\": \"OK\", \"fetched_at\": 1798564388, \"phase\": \"challenge\", \"quote_sha256\": \"2ccf1412c86f04c5933815ec6f9ca056b36713756792a695ff7a9e3ef5c2af6c\", \"reason_code\": \"QUOTE_FOUND\", \"requested_url\": \"https://example.com/\", \"status_category\": \"2xx\", \"status_code\": 200, \"verdict\": \"ALLOW\", \"visible_text_sha256\": \"0a080719be9fbb82a86a45b80dc8c2a430fbe17dc93d23758debac092864d00f\"}, {\"body_sha256\": \"25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484\", \"category\": \"OK\", \"fetched_at\": 1798564616, \"phase\": \"appeal\", \"quote_sha256\": \"2ccf1412c86f04c5933815ec6f9ca056b36713756792a695ff7a9e3ef5c2af6c\", \"reason_code\": \"QUOTE_FOUND\", \"requested_url\": \"https://example.com/\", \"status_category\": \"2xx\", \"status_code\": 200, \"verdict\": \"ALLOW\", \"visible_text_sha256\": \"0a080719be9fbb82a86a45b80dc8c2a430fbe17dc93d23758debac092864d00f\"}], \"expires_at\": 1798650482, \"final_category\": \"OK\", \"final_reason\": \"QUOTE_FOUND\", \"final_verdict\": \"ALLOW\", \"held_wei\": 100000000000000000, \"last_body_sha256\": \"25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484\", \"last_category\": \"OK\", \"last_fetch_at\": 1798564616, \"last_reason\": \"QUOTE_FOUND\", \"last_requested_url\": \"https://example.com/\", \"last_status_category\": \"2xx\", \"last_verdict\": \"ALLOW\", \"last_visible_text_sha256\": \"0a080719be9fbb82a86a45b80dc8c2a430fbe17dc93d23758debac092864d00f\", \"owner\": \"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0\", \"position_id\": \"demo-challenge-1\", \"provisional_category\": \"\", \"provisional_reason\": \"\", \"provisional_verdict\": \"\", \"quote\": \"This domain is for use in documentation examples without needing permission\", \"quote_sha256\": \"2ccf1412c86f04c5933815ec6f9ca056b36713756792a695ff7a9e3ef5c2af6c\", \"round\": 1, \"settled_rounds\": 1, \"state\": \"LIVE\", \"total_challenges\": 1, \"url\": \"https://example.com/\", \"verify_attempts\": 1, \"void_rounds\": 0}",
+  "owner_credit": "300000000000000000",
+  "challenger_credit": "0",
+  "false_position": "",
+  "stats": "{\"appeal_rule\": \"A == B + C for either appellant\", \"challenge_cooldown_secs\": 86400, \"challenge_rule\": \"C == B exactly\", \"conserved\": true, \"max_settled_rounds\": 10, \"max_verify_attempts\": 3, \"pool_beneficiary\": \"none: permanent protocol reserve (burned-to-pool), no owner withdrawal\", \"pool_forfeitures\": 0, \"pool_wei\": 0, \"positions_created\": 3, \"protocol\": \"pagebond-v3.1\", \"total_challenges\": 1, \"total_credits_wei\": 0, \"total_deposited_wei\": 600000000000000000, \"total_held_wei\": 100000000000000000, \"total_settled_rounds\": 1, \"total_void_rounds\": 0, \"total_withdrawn_wei\": 500000000000000000}",
+  "pool": "{\"pool_beneficiary\": \"none: permanent protocol reserve (burned-to-pool), no owner withdrawal\", \"pool_forfeitures\": 0, \"pool_wei\": 0, \"pool_withdrawable\": false}"
 }
