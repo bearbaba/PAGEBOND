@@ -1,0 +1,13 @@
+{
+  "contract": "0x9dB4fc9f80159fAF5D7eaba0042457eAD617AE73",
+  "owner": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "challenger": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "steps": [
+    {
+      "label": "create_challenge_pos",
+      "tx": "0xb6611c373a9ab4c835a38ed49120f4a96c90ffc596c1811204e782e96e01e7c0",
+      "exec": "FINISHED_WITH_RETURN",
+      "status": null
+    }
+  ]
+}

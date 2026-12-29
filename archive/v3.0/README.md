@@ -1,0 +1,142 @@
+# PAGEBOND
+
+Bonded standing claims about live web pages, on GenLayer testnet.
+An owner bonds 0.1–5 GEN (bond **B**) that an https page contains a
+verbatim quote in its **visible text**. Anyone with a second wallet
+may challenge by bonding **C == B exactly**. The contract fetches
+the page inside validator consensus and judges deterministically —
+**there is no LLM verdict**.
+
+## Three outcomes — only one slashes
+
+| Outcome | Meaning | Money |
+|---|---|---|
+| `ALLOW` | normalized quote found verbatim in visible text | claim stands |
+| `CLAIM_FALSE` | page read, quote absent (`QUOTE_ABSENT`) | **only outcome that slashes/transfers** |
+| `FETCH_ERROR` | inconclusive: network, non-200, redirect to same/unknown target, empty/oversized body, invalid UTF-8 | **never slashes** — retries/refunds below |
+
+Quote rules: at least 24 normalized chars and 4 words. Normalization
+is exact and identical for quote and visible body: HTML entities
+decoded, zero-width chars removed, unicode NFC, whitespace runs
+collapsed, case preserved. Visible text strips comments,
+script/style/head/title/noscript/template blocks, metadata and
+hidden/`display:none` elements before matching, so a quote stuffed
+into a comment or script never produces ALLOW.
+
+## Bond symmetry, cooldown, rounds
+
+- Challenge bond **C == B** exactly (cap and floor are both B;
+  overpay is rejected, neither side can out-stake the other).
+- Appeal bond **A == B + C == 2B for either appellant** — symmetric
+  to the contested pot, whoever lost the provisional verdict.
+- One challenge round per position per **24h cooldown** after any
+  settled or voided round.
+- At most **10 settled rounds** per position lifetime; void
+  FETCH_ERROR rounds don't consume the cap but still cool down.
+- One appeal per round, by the provisional loser, within 300s.
+- One active position per (owner, canonical URL). Canonicalization:
+  lowercase scheme/host, strip `:443` (leading zeros normalized),
+  strip fragment, percent-decode unreserved chars (uppercase other
+  escapes), resolve dot segments, strip trailing slash, keep query
+  pairs (duplicates preserved) sorted by (key, value). Raw IDN
+  hosts are rejected — submit punycode (`xn--…`).
+
+## Expiry boundary
+
+A challenge must **start strictly before** `expires_at`. A PENDING
+round that crosses expiry resolves by round rules: settle/appeal
+take precedence and `expire()` only works with no open round. A
+final ALLOW landing after expiry returns to LIVE only so `expire()`
+can immediately refund B; no new challenge can start at/after
+expiry. Verify requires `now < expires_at`; expire requires
+`now >= expires_at`.
+
+## Payout table (every branch; C = B, A = B + C = 2B)
+
+| Branch | Owner | Challenger/Appellant | Pool | Position |
+|---|---|---|---|---|
+| cancel (OPEN) | +B credit | — | — | CANCELLED |
+| verify ALLOW | B stays locked | — | — | LIVE |
+| verify `QUOTE_ABSENT` | −B | — | +B | FORFEITED |
+| verify FETCH_ERROR / policy, attempts 1–2 (grace) | no move | — | — | stays OPEN, retry or cancel |
+| verify FETCH_ERROR, 3rd attempt | +B credit (refund) | — | — | CANCELLED |
+| verify policy violation, 3rd attempt | −B | — | +B | FORFEITED |
+| challenge FETCH_ERROR (void round) | B stays locked | +C credit (refund) | — | LIVE + 24h cooldown |
+| challenge ALLOW/CLAIM_FALSE (provisional) | no move yet | C locked | — | PENDING, 300s appeal window |
+| settle ALLOW (no appeal) | +C credit, B locked | −C | — | LIVE + cooldown |
+| settle CLAIM_FALSE (no appeal) | −B | +(B+C) credit | — | CLOSED_FALSE |
+| appeal → ALLOW | +(C+A) credit, B locked | −C (−A if challenger appealed) | — | LIVE + cooldown |
+| appeal → CLAIM_FALSE | −B (−A if owner appealed) | +(B+C+A) credit | — | CLOSED_FALSE |
+| appeal → FETCH_ERROR (void) | B locked; +A if owner appealed | +C credit; +A if challenger appealed | — | LIVE + cooldown |
+| expire (OPEN/LIVE, no open round) | +B credit | — | — | EXPIRED |
+| withdraw | credit paid out, zeroed before transfer | same | — | — |
+
+Policy grace: at verify, a policy violation shares the 3-attempt
+inconclusive budget (fix the redirect or cancel-refund; persisting
+to the 3rd attempt forfeits). In a challenge, a policy provisional
+is CLAIM_FALSE but only becomes final after the 300s appeal window
+or a second CLAIM_FALSE on appeal — the appeal window is the grace.
+
+## Pool beneficiary
+
+Verify-time forfeits go to a **permanent protocol reserve with no
+beneficiary and no withdrawal path** (burned-to-pool). Rationale:
+any withdrawable pool needs an owner/operator key, which would
+make forfeiture a revenue stream for whoever holds it and break
+the trustless-sink property; a sink keeps the penalty purely
+deterrent. It is not redistributed to challengers (that would pay
+bounties for verify-time mistakes nobody challenged).
+`get_pool_stats()` / `get_stats()` expose `pool_wei`,
+`pool_forfeitures`, `pool_beneficiary`, `pool_withdrawable=false`.
+
+## Fetch policy
+
+Enforced where the contract can: https only; no credentials, IP
+literals, localhost/`.local`/`.internal` or dotless hosts; body
+cap 256 KiB; strict UTF-8; only HTTP 200 can ALLOW/CLAIM_FALSE;
+Fixed reason
+codes: `QUOTE_FOUND`, `QUOTE_ABSENT`, `NETWORK_ERROR`, `HTTP_STATUS`, `REDIRECT`,
+`EMPTY_BODY`, `OVERSIZED_BODY`, `INVALID_UTF8`. Validators must
+agree on outcome **and** category. Every judgement records fetch
+evidence on the position (timestamp, status category/code, final
+requested URL, body SHA-256, quote SHA-256, reason_code; last 20 kept in
+`evidence_history`). Probe run 28/12/2026 (Studionet, Gau wallet, probe
+0x255Fd7AbA920E2bFdCae99b523C2D595158f21fF, docs/probe-results.json):
+response exposes only body/headers/status; status is real (200/404);
+redirects are followed invisibly (httpbin redirect to example.com
+returned 200 + target body, no final_url/url attribute); oversized
+300000-byte body returned whole; invalid host raises. Therefore a
+claim binds to the content served for the URL after redirects and
+the submitter bears redirect risk; there is no policy-violation
+category. Evidence records the requested URL.
+
+Conservation `deposited == held + pool + credits + withdrawn` is
+asserted on every money write, exact integer wei, no tolerance.
+
+## Second wallet for challenge
+
+Self-challenge is rejected, so the demo needs a second wallet.
+Pham creates it himself and funds it from the testnet faucet; no
+AI-created wallet or key is used anywhere in this package.
+
+## Layout
+
+- `contracts/PageBond.py` — intelligent contract (py-genlayer)
+- `tests/` — stub runtime + 46 unit/adversarial tests
+- `web/index.html` — single-file app, sidebar, MetaMask signing via
+  genlayer-js, live board; `CONTRACT_ADDRESS` placeholder until deploy
+- `scripts/probe_fetch.py` — pre-deploy fetch-surface probe
+
+## Run tests
+
+```
+python3 tests/test_pagebond.py
+```
+
+## Before deploy (hard gates)
+
+1. Fetch probe done 28/12/2026; contract v3 binds claims to
+   content served after redirects (see SECURITY.md).
+2. Verify the genlayer-js chain export for the target network and
+   set it in `web/index.html`.
+3. Deploy with Pham's wallet only; re-read board vs explorer.

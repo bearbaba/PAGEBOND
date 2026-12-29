@@ -1,0 +1,14 @@
+{
+  "contract": "0x9dB4fc9f80159fAF5D7eaba0042457eAD617AE73",
+  "deploy_tx": "0x7aa4460a36a7d0277bc5c07eabd80e6e84b705eecb9a6005fb871a701f7bcf9c",
+  "chain": "studionet",
+  "to_address_matches": true,
+  "onchain_source_bytes": 39855,
+  "onchain_source_sha256": "c1abd2fd535771802f402d4b71cbca238ea9a89877e146539cebc8571f0332f9",
+  "local_file_bytes": 39856,
+  "local_file_sha256": "125fbc9cef60f1bfe03b030644baa419a7d59a09b5610b80c1b2165e2ee9d9fe",
+  "local_stripped_bytes": 39855,
+  "local_stripped_sha256": "c1abd2fd535771802f402d4b71cbca238ea9a89877e146539cebc8571f0332f9",
+  "match": true,
+  "note": "Deploy sent source.strip() (scripts/deploy_demo.py); only difference vs local file is trailing newline. get_code() returns empty for GenVM contracts, so deploy-tx contract_code is the authoritative source."
+}

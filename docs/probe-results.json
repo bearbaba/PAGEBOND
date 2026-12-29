@@ -1,0 +1,38 @@
+{
+  "wallet": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "chain": "studionet",
+  "calls": [
+    {
+      "url": "https://example.com/",
+      "expected": "ALLOW / QUOTE_FOUND baseline",
+      "tx": "0xaa1be65fe2eb99a3038ef3e9bf5b9b15411b499a3685f0b5eeb6e4d98edba975",
+      "result": "{\"attrs\": [\"body\", \"headers\", \"status\"], \"body_len\": 577, \"body_type\": \"bytes\", \"final_url\": \"None\", \"status\": 200, \"status_code\": null, \"url\": \"None\"}"
+    },
+    {
+      "url": "https://httpbin.org/status/404",
+      "expected": "FETCH_ERROR / HTTP_STATUS",
+      "tx": "0x8da4e30d6676e482e0edd04bca9ee2490414ba1d96e5dedeef110d01e71d2d8c",
+      "result": "{\"attrs\": [\"body\", \"headers\", \"status\"], \"body_len\": 0, \"body_type\": \"bytes\", \"final_url\": \"None\", \"status\": 404, \"status_code\": null, \"url\": \"None\"}"
+    },
+    {
+      "url": "https://httpbin.org/redirect-to?url=https://example.com/",
+      "expected": "FETCH_ERROR / REDIRECT or CLAIM_FALSE / FORBIDDEN_REDIRECT",
+      "tx": "0x921f28f9783daca4ed2668b78d0782788c2c746941323925920991b4bbd9a096",
+      "result": "{\"attrs\": [\"body\", \"headers\", \"status\"], \"body_len\": 577, \"body_type\": \"bytes\", \"final_url\": \"None\", \"status\": 200, \"status_code\": null, \"url\": \"None\"}"
+    },
+    {
+      "url": "https://httpbin.org/bytes/300000",
+      "expected": "FETCH_ERROR / OVERSIZED_BODY",
+      "tx": "0x4ba9d496f72034efcc43d19cd741d037f546625b17f433488c7fd4b31e76ab5a",
+      "result": "{\"attrs\": [\"body\", \"headers\", \"status\"], \"body_len\": 300000, \"body_type\": \"bytes\", \"final_url\": \"None\", \"status\": 200, \"status_code\": null, \"url\": \"None\"}"
+    },
+    {
+      "url": "https://nonexistent.invalid/",
+      "expected": "FETCH_ERROR / NETWORK_ERROR",
+      "tx": "0xc306580de92d0610f8f53fe9fad5eff8edd5fca5d0b8c8b340606f932ce8ad5f",
+      "result": "{\"raised\": \"NondetException\"}"
+    }
+  ],
+  "deploy_tx": "0xac69caf9c617a1bc8fb92163025e51c283dac2a148525864e27a80485300486e",
+  "probe_address": "0x255Fd7AbA920E2bFdCae99b523C2D595158f21fF"
+}

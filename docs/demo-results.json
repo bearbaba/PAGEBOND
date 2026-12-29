@@ -1,0 +1,81 @@
+{
+  "protocol": "pagebond-v3.1",
+  "chain": "studionet",
+  "wallet": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "internal_only": true,
+  "steps": [
+    {
+      "label": "deploy",
+      "tx": "0x7aa4460a36a7d0277bc5c07eabd80e6e84b705eecb9a6005fb871a701f7bcf9c",
+      "status": null,
+      "exec": "FINISHED_WITH_RETURN",
+      "balance_wei": 2148893007999997891
+    },
+    {
+      "label": "create_allow",
+      "tx": "0x7d9d857e4e1d124f9a119e624ce3148dd8fbf6d9ac12f6d0fa30d6badbb2bec3",
+      "status": null,
+      "exec": "FINISHED_WITH_RETURN",
+      "balance_wei": 2048814379999996833
+    },
+    {
+      "label": "verify_allow",
+      "tx": "0x52fd545cc9ac35cc1a8f7aafa487929f309ea684baaaaca2de4a3e17ab5a5b94",
+      "status": null,
+      "exec": "FINISHED_WITH_RETURN",
+      "balance_wei": 2048734587999996010
+    },
+    {
+      "label": "verify_fetch_error",
+      "tx": "0xc0db0da0ad8d39957427924e275903c8b490119aabe7d63e7119d5ff3a34017e",
+      "status": null,
+      "exec": "FINISHED_WITH_RETURN",
+      "balance_wei": 1948576335999994364
+    },
+    {
+      "label": "cancel_fetch_error",
+      "tx": "0xe20fa397c99126b4543bbe8418d499a811802edf8c4a32f6ff5ae526e0e3ac7b",
+      "status": null,
+      "exec": "FINISHED_WITH_RETURN",
+      "balance_wei": 1948497707999993541
+    },
+    {
+      "label": "withdraw_fetch_error_refund",
+      "tx": "0x0025f115ddf0b4ff34e60a74ab8a6abfb093392ae1710b8f44d301852f018772",
+      "status": null,
+      "exec": "FINISHED_WITH_RETURN",
+      "balance_wei": 2048371403999992718
+    },
+    {
+      "label": "expire_allow",
+      "tx": "0xdea18b89f14a8449f4efad1ea111186dca7d486eac8b308c72ef48b0cc25e8af",
+      "status": null,
+      "exec": "FINISHED_WITH_RETURN",
+      "balance_wei": 2048292775999991660
+    },
+    {
+      "label": "withdraw_allow_bond",
+      "tx": "0xb5c10261c4a133b8049f356dea3559b449750d9b3c21a56fc0c3d6a7ebecf704",
+      "status": null,
+      "exec": "FINISHED_WITH_RETURN",
+      "balance_wei": 2148166471999990837
+    }
+  ],
+  "balance_before_wei": 1148971635999998714,
+  "faucet_funded_wei": 1000000000000000000,
+  "balance_after_wei": 2148166471999990837,
+  "contract_address": "0x9dB4fc9f80159fAF5D7eaba0042457eAD617AE73",
+  "protocol_version": "pagebond-v3.1",
+  "position_allow_after_create": "{\"active_key\": \"4bf2c98f0a9f11576dcca269ba355f54fd6d399338539aee3ab4108486c62470\", \"appeal_by\": \"\", \"appeal_deadline_at\": 0, \"appeal_wei\": 0, \"bond_wei\": 100000000000000000, \"challenge_at\": 0, \"challenge_wei\": 0, \"challenger\": \"\", \"closed_at\": 0, \"cooldown_until\": 0, \"created_at\": 1798476790, \"evidence_history\": [], \"expires_at\": 1798476970, \"final_category\": \"\", \"final_reason\": \"\", \"final_verdict\": \"\", \"held_wei\": 100000000000000000, \"last_body_sha256\": \"\", \"last_category\": \"\", \"last_fetch_at\": 0, \"last_reason\": \"\", \"last_requested_url\": \"\", \"last_status_category\": \"\", \"last_verdict\": \"\", \"last_visible_text_sha256\": \"\", \"owner\": \"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0\", \"position_id\": \"demo-allow-1\", \"provisional_category\": \"\", \"provisional_reason\": \"\", \"provisional_verdict\": \"\", \"quote\": \"This domain is for use in documentation examples without needing permission\", \"quote_sha256\": \"2ccf1412c86f04c5933815ec6f9ca056b36713756792a695ff7a9e3ef5c2af6c\", \"round\": 0, \"settled_rounds\": 0, \"state\": \"OPEN\", \"total_challenges\": 0, \"url\": \"https://example.com/\", \"verify_attempts\": 0, \"void_rounds\": 0}",
+  "recovery_note": "Runtime restart interrupted script after verify_allow; create_fetch_error position found OPEN on-chain (bond held) but its tx hash was not saved before interruption. No landed transaction was repeated.",
+  "position_allow_after_verify": "{\"active_key\": \"4bf2c98f0a9f11576dcca269ba355f54fd6d399338539aee3ab4108486c62470\", \"appeal_by\": \"\", \"appeal_deadline_at\": 0, \"appeal_wei\": 0, \"bond_wei\": 100000000000000000, \"challenge_at\": 0, \"challenge_wei\": 0, \"challenger\": \"\", \"closed_at\": 0, \"cooldown_until\": 0, \"created_at\": 1798476790, \"evidence_history\": [{\"body_sha256\": \"25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484\", \"category\": \"OK\", \"fetched_at\": 1798476868, \"phase\": \"verify\", \"quote_sha256\": \"2ccf1412c86f04c5933815ec6f9ca056b36713756792a695ff7a9e3ef5c2af6c\", \"reason_code\": \"QUOTE_FOUND\", \"requested_url\": \"https://example.com/\", \"status_category\": \"2xx\", \"status_code\": 200, \"verdict\": \"ALLOW\", \"visible_text_sha256\": \"0a080719be9fbb82a86a45b80dc8c2a430fbe17dc93d23758debac092864d00f\"}], \"expires_at\": 1798476970, \"final_category\": \"OK\", \"final_reason\": \"QUOTE_FOUND\", \"final_verdict\": \"ALLOW\", \"held_wei\": 100000000000000000, \"last_body_sha256\": \"25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484\", \"last_category\": \"OK\", \"last_fetch_at\": 1798476868, \"last_reason\": \"QUOTE_FOUND\", \"last_requested_url\": \"https://example.com/\", \"last_status_category\": \"2xx\", \"last_verdict\": \"ALLOW\", \"last_visible_text_sha256\": \"0a080719be9fbb82a86a45b80dc8c2a430fbe17dc93d23758debac092864d00f\", \"owner\": \"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0\", \"position_id\": \"demo-allow-1\", \"provisional_category\": \"\", \"provisional_reason\": \"\", \"provisional_verdict\": \"\", \"quote\": \"This domain is for use in documentation examples without needing permission\", \"quote_sha256\": \"2ccf1412c86f04c5933815ec6f9ca056b36713756792a695ff7a9e3ef5c2af6c\", \"round\": 0, \"settled_rounds\": 0, \"state\": \"LIVE\", \"total_challenges\": 0, \"url\": \"https://example.com/\", \"verify_attempts\": 1, \"void_rounds\": 0}",
+  "position_fetch_error_recovered": "{\"active_key\": \"29aa2d263996f73c031d074b06fe99394fe056193e96340fcddb21bc66c91e17\", \"appeal_by\": \"\", \"appeal_deadline_at\": 0, \"appeal_wei\": 0, \"bond_wei\": 100000000000000000, \"challenge_at\": 0, \"challenge_wei\": 0, \"challenger\": \"\", \"closed_at\": 0, \"cooldown_until\": 0, \"created_at\": 1798476919, \"evidence_history\": [], \"expires_at\": 1798480519, \"final_category\": \"\", \"final_reason\": \"\", \"final_verdict\": \"\", \"held_wei\": 100000000000000000, \"last_body_sha256\": \"\", \"last_category\": \"\", \"last_fetch_at\": 0, \"last_reason\": \"\", \"last_requested_url\": \"\", \"last_status_category\": \"\", \"last_verdict\": \"\", \"last_visible_text_sha256\": \"\", \"owner\": \"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0\", \"position_id\": \"demo-fetch-error-1\", \"provisional_category\": \"\", \"provisional_reason\": \"\", \"provisional_verdict\": \"\", \"quote\": \"This page intentionally returns a missing resource status\", \"quote_sha256\": \"2431b5a7ec2e66baa6b8d2c1dbcc0badf82fb050c917216683ae687fefdbfabb\", \"round\": 0, \"settled_rounds\": 0, \"state\": \"OPEN\", \"total_challenges\": 0, \"url\": \"https://httpbin.org/status/404\", \"verify_attempts\": 0, \"void_rounds\": 0}",
+  "position_fetch_error_after_verify": "{\"active_key\": \"29aa2d263996f73c031d074b06fe99394fe056193e96340fcddb21bc66c91e17\", \"appeal_by\": \"\", \"appeal_deadline_at\": 0, \"appeal_wei\": 0, \"bond_wei\": 100000000000000000, \"challenge_at\": 0, \"challenge_wei\": 0, \"challenger\": \"\", \"closed_at\": 0, \"cooldown_until\": 0, \"created_at\": 1798476919, \"evidence_history\": [{\"body_sha256\": \"\", \"category\": \"FETCH_ERROR\", \"fetched_at\": 1798477001, \"phase\": \"verify\", \"quote_sha256\": \"2431b5a7ec2e66baa6b8d2c1dbcc0badf82fb050c917216683ae687fefdbfabb\", \"reason_code\": \"HTTP_STATUS\", \"requested_url\": \"https://httpbin.org/status/404\", \"status_category\": \"4xx\", \"status_code\": 404, \"verdict\": \"FETCH_ERROR\", \"visible_text_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}], \"expires_at\": 1798480519, \"final_category\": \"\", \"final_reason\": \"\", \"final_verdict\": \"\", \"held_wei\": 100000000000000000, \"last_body_sha256\": \"\", \"last_category\": \"FETCH_ERROR\", \"last_fetch_at\": 1798477001, \"last_reason\": \"HTTP_STATUS\", \"last_requested_url\": \"https://httpbin.org/status/404\", \"last_status_category\": \"4xx\", \"last_verdict\": \"FETCH_ERROR\", \"last_visible_text_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"owner\": \"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0\", \"position_id\": \"demo-fetch-error-1\", \"provisional_category\": \"\", \"provisional_reason\": \"\", \"provisional_verdict\": \"\", \"quote\": \"This page intentionally returns a missing resource status\", \"quote_sha256\": \"2431b5a7ec2e66baa6b8d2c1dbcc0badf82fb050c917216683ae687fefdbfabb\", \"round\": 0, \"settled_rounds\": 0, \"state\": \"OPEN\", \"total_challenges\": 0, \"url\": \"https://httpbin.org/status/404\", \"verify_attempts\": 1, \"void_rounds\": 0}",
+  "position_fetch_error_after_cancel": "{\"active_key\": \"29aa2d263996f73c031d074b06fe99394fe056193e96340fcddb21bc66c91e17\", \"appeal_by\": \"\", \"appeal_deadline_at\": 0, \"appeal_wei\": 0, \"bond_wei\": 100000000000000000, \"challenge_at\": 0, \"challenge_wei\": 0, \"challenger\": \"\", \"closed_at\": 1798477053, \"cooldown_until\": 0, \"created_at\": 1798476919, \"evidence_history\": [{\"body_sha256\": \"\", \"category\": \"FETCH_ERROR\", \"fetched_at\": 1798477001, \"phase\": \"verify\", \"quote_sha256\": \"2431b5a7ec2e66baa6b8d2c1dbcc0badf82fb050c917216683ae687fefdbfabb\", \"reason_code\": \"HTTP_STATUS\", \"requested_url\": \"https://httpbin.org/status/404\", \"status_category\": \"4xx\", \"status_code\": 404, \"verdict\": \"FETCH_ERROR\", \"visible_text_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}], \"expires_at\": 1798480519, \"final_category\": \"\", \"final_reason\": \"\", \"final_verdict\": \"\", \"held_wei\": 0, \"last_body_sha256\": \"\", \"last_category\": \"FETCH_ERROR\", \"last_fetch_at\": 1798477001, \"last_reason\": \"HTTP_STATUS\", \"last_requested_url\": \"https://httpbin.org/status/404\", \"last_status_category\": \"4xx\", \"last_verdict\": \"FETCH_ERROR\", \"last_visible_text_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"owner\": \"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0\", \"position_id\": \"demo-fetch-error-1\", \"provisional_category\": \"\", \"provisional_reason\": \"\", \"provisional_verdict\": \"\", \"quote\": \"This page intentionally returns a missing resource status\", \"quote_sha256\": \"2431b5a7ec2e66baa6b8d2c1dbcc0badf82fb050c917216683ae687fefdbfabb\", \"round\": 0, \"settled_rounds\": 0, \"state\": \"CANCELLED\", \"total_challenges\": 0, \"url\": \"https://httpbin.org/status/404\", \"verify_attempts\": 1, \"void_rounds\": 0}",
+  "credit_before_withdraw_wei": "100000000000000000",
+  "position_allow_after_expire": "{\"active_key\": \"4bf2c98f0a9f11576dcca269ba355f54fd6d399338539aee3ab4108486c62470\", \"appeal_by\": \"\", \"appeal_deadline_at\": 0, \"appeal_wei\": 0, \"bond_wei\": 100000000000000000, \"challenge_at\": 0, \"challenge_wei\": 0, \"challenger\": \"\", \"closed_at\": 1798477140, \"cooldown_until\": 0, \"created_at\": 1798476790, \"evidence_history\": [{\"body_sha256\": \"25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484\", \"category\": \"OK\", \"fetched_at\": 1798476868, \"phase\": \"verify\", \"quote_sha256\": \"2ccf1412c86f04c5933815ec6f9ca056b36713756792a695ff7a9e3ef5c2af6c\", \"reason_code\": \"QUOTE_FOUND\", \"requested_url\": \"https://example.com/\", \"status_category\": \"2xx\", \"status_code\": 200, \"verdict\": \"ALLOW\", \"visible_text_sha256\": \"0a080719be9fbb82a86a45b80dc8c2a430fbe17dc93d23758debac092864d00f\"}], \"expires_at\": 1798476970, \"final_category\": \"OK\", \"final_reason\": \"QUOTE_FOUND\", \"final_verdict\": \"ALLOW\", \"held_wei\": 0, \"last_body_sha256\": \"25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484\", \"last_category\": \"OK\", \"last_fetch_at\": 1798476868, \"last_reason\": \"QUOTE_FOUND\", \"last_requested_url\": \"https://example.com/\", \"last_status_category\": \"2xx\", \"last_verdict\": \"ALLOW\", \"last_visible_text_sha256\": \"0a080719be9fbb82a86a45b80dc8c2a430fbe17dc93d23758debac092864d00f\", \"owner\": \"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0\", \"position_id\": \"demo-allow-1\", \"provisional_category\": \"\", \"provisional_reason\": \"\", \"provisional_verdict\": \"\", \"quote\": \"This domain is for use in documentation examples without needing permission\", \"quote_sha256\": \"2ccf1412c86f04c5933815ec6f9ca056b36713756792a695ff7a9e3ef5c2af6c\", \"round\": 0, \"settled_rounds\": 0, \"state\": \"EXPIRED\", \"total_challenges\": 0, \"url\": \"https://example.com/\", \"verify_attempts\": 1, \"void_rounds\": 0}",
+  "credit_before_final_withdraw_wei": "100000000000000000",
+  "stats_final": "{\"appeal_rule\": \"A == B + C for either appellant\", \"challenge_cooldown_secs\": 86400, \"challenge_rule\": \"C == B exactly\", \"conserved\": true, \"max_settled_rounds\": 10, \"max_verify_attempts\": 3, \"pool_beneficiary\": \"none: permanent protocol reserve (burned-to-pool), no owner withdrawal\", \"pool_forfeitures\": 0, \"pool_wei\": 0, \"positions_created\": 2, \"protocol\": \"pagebond-v3.1\", \"total_challenges\": 0, \"total_credits_wei\": 0, \"total_deposited_wei\": 200000000000000000, \"total_held_wei\": 0, \"total_settled_rounds\": 0, \"total_void_rounds\": 0, \"total_withdrawn_wei\": 200000000000000000}",
+  "pool_final": "{\"pool_beneficiary\": \"none: permanent protocol reserve (burned-to-pool), no owner withdrawal\", \"pool_forfeitures\": 0, \"pool_wei\": 0, \"pool_withdrawable\": false}",
+  "challenge_note": "Challenge/appeal not run: requires second wallet (self-challenge rejected by contract); no wallet created per instruction."
+}
