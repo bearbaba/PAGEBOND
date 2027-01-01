@@ -1,0 +1,29 @@
+{
+  "date": "2027-01-01",
+  "network": "GenLayer Studionet",
+  "chain_id": 61999,
+  "contract": "0x9dB4fc9f80159fAF5D7eaba0042457eAD617AE73",
+  "protocol": "pagebond-v3.1",
+  "method": "Real web form in headless Chromium with injected EIP-1193 provider signing as existing Gau testnet wallet 0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0. Provider started on chain 1; app requested wallet_switchEthereumChain to 61999 and verified chain before signing. This proves form/provider/ABI/fee/finalized-receipt path; it is not a human clicking the MetaMask extension UI.",
+  "position_id": "e2e-web-myci5sut",
+  "transactions": [
+    {
+      "fn": "create",
+      "tx": "0x5df4cbc0c5a242ef08ba4c5374a6d0ca8c78cf3aa12d69ca36e033c067a26821",
+      "status": "FINALIZED",
+      "value_gen": 0.1
+    },
+    {
+      "fn": "cancel",
+      "tx": "0xe238f518b838d34d0fcd1e65830f9e2ea3b93ca21c21e682765945fecec2ebf5",
+      "status": "FINALIZED"
+    },
+    {
+      "fn": "withdraw",
+      "tx": "0x289cb0be6c5c62e08c1cdd64a3c700e3b3ff577ff149abbe0f953f11c398d4b9",
+      "status": "FINALIZED"
+    }
+  ],
+  "board_without_wallet": "board refreshed (5 positions) before connect",
+  "fee_fix": "genlayer-js 2.2.1 estimateTransactionFeesForWrite + nested fees {distribution,messageAllocations,feeValue} + waitForTransactionReceipt waitUntil finalized"
+}

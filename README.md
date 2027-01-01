@@ -158,3 +158,7 @@ GenLayer Studionet chain **61999** (`0xf22f`, verified via `eth_chainId` on http
 | Deposited | Withdrawn | Held | Pool | Credits | Residual |
 |---:|---:|---:|---:|---:|---:|
 | 0.7 | 0.5 | 0.1 | 0.1 | 0 | 0.7 − 0.5 − 0.1 − 0.1 − 0 = 0 |
+
+## Web signing E2E (01/01/2027)
+- App enforces Studionet 61999 (`wallet_switchEthereumChain`, add-chain fallback), estimates fees via genlayer-js 2.2.1 `estimateTransactionFeesForWrite`, passes nested `fees`, and waits for FINALIZED receipt. Board reads without a wallet.
+- Real form E2E (injected EIP-1193 provider, existing Gau testnet wallet, provider started on chain 1 and was switched to 61999): create `0x5df4cbc0…6821`, cancel `0xe238f518…ebf5`, withdraw `0x289cb0be…4b9` — all FINALIZED. Full record: `docs/web-e2e-2027-01-01.json`. Honest limit: this proves the form/provider/ABI/fee path, not a human clicking the MetaMask extension UI.
